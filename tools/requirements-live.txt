@@ -1,0 +1,3 @@
+# Verified with Python 3.14 on this Windows laptop. No PC inference framework.
+opencv-python==5.0.0.93
+numpy==2.5.3

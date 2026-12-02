@@ -1,0 +1,6 @@
+{
+  "camera": {"device":"/dev/video14","width":576,"height":324,"fps_limit":9,"timeout_ms":5000},
+  "detector": {"model":"../models/detector/yolov8s_lumi_320_rv1106_int8.rknn","confidence_threshold":0.1,"nms_threshold":0.45,"padding":127},
+  "tracker": {"backend":"bytetrack_reid","low_threshold":0.1,"high_threshold":0.5,"new_track_threshold":0.6,"match_cost_limit":0.8,"second_match_cost_limit":0.5,"unconfirmed_match_cost_limit":0.7,"lost_timeout_ms":1500,"nominal_fps":9,"reid_weight":0.3,"min_cosine":0.6,"cosine_margin":0.05},
+  "reid": {"model":"../models/reid/osnet_x025_msmt17_rv1106_int8.rknn","ema_alpha":0.9,"min_crop_width":16,"min_crop_height":32}
+}

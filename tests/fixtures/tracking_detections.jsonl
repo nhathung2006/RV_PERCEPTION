@@ -1,0 +1,6 @@
+{"frame_id":1,"capture_monotonic_ms":0,"image_width":576,"image_height":324,"detections":[{"bbox_xyxy":[50,40,100,180],"confidence":0.9}]}
+{"frame_id":7,"capture_monotonic_ms":111,"image_width":576,"image_height":324,"detections":[{"bbox_xyxy":[51,40,101,180],"confidence":0.2}]}
+{"frame_id":8,"capture_monotonic_ms":222,"image_width":576,"image_height":324,"detections":[]}
+{"frame_id":15,"capture_monotonic_ms":555,"image_width":576,"image_height":324,"detections":[{"bbox_xyxy":[53,40,103,180],"confidence":0.9}]}
+{"frame_id":31,"capture_monotonic_ms":2200,"image_width":576,"image_height":324,"detections":[{"bbox_xyxy":[53,40,103,180],"confidence":0.9}]}
+{"frame_id":32,"capture_monotonic_ms":2311,"image_width":576,"image_height":324,"detections":[{"bbox_xyxy":[54,40,104,180],"confidence":0.9}]}

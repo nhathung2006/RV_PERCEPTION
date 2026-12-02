@@ -1,0 +1,19 @@
+{
+  "camera": {
+    "device": "/dev/video14",
+    "width": 576,
+    "height": 324,
+    "fps_limit": 9,
+    "timeout_ms": 5000
+  },
+  "detector": {
+    "model": "../models/detector/yolov8s_lumi_320_rv1106_int8.rknn",
+    "confidence_threshold": 0.5,
+    "nms_threshold": 0.45,
+    "padding": 127
+  },
+  "tracker": {
+    "backend": "none",
+    "model": ""
+  }
+}

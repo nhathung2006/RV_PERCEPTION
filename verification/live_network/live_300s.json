@@ -1,0 +1,23 @@
+{
+  "elapsed_seconds": 300.3389309000004,
+  "frames": 1071,
+  "effective_fps": 3.565971273822626,
+  "rtt_ms_p50": 260.2486,
+  "rtt_ms_p95": 439.2544,
+  "read_to_result_ms_p50": 290.4357,
+  "read_to_result_ms_p95": 489.2022,
+  "kit_processing_ms_p50": 62.015422000549734,
+  "kit_processing_ms_p95": 212.79067599959671,
+  "capture_frames_overwritten": 3492,
+  "connections_with_results": 1,
+  "connection_errors": 0,
+  "objects_returned": 67,
+  "camera": {
+    "index": 1,
+    "backend": "dshow",
+    "capture_width": 640,
+    "capture_height": 480
+  },
+  "fatal_error": null,
+  "note": "RTT starts at request send. Read-to-result starts at PC read completion. Percentiles use up to 10000 results."
+}

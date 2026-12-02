@@ -1,0 +1,267 @@
+{
+  "status": "published_and_checksum_verified",
+  "destination": "G:\\LUMI\\rv1106\\RV_PERCEPTION",
+  "backup": "C:\\Users\\ADMIN\\RV_PERCEPTION-plans\\live_network\\backup_before_live_20261203_003412_5e635042",
+  "models_unchanged": true,
+  "changed_or_added": [
+    {
+      "path": "apps/vision_receive.cpp",
+      "previous_sha256": null,
+      "sha256": "c57d4a7d545f1b5c1912e357ddc4c0d9cc775b52e2c8d83fdd7403e6262c65a2"
+    },
+    {
+      "path": "apps/vision_stream.cpp",
+      "previous_sha256": "80ba5aaba89c246f1292bf94193f3caff8ddbc54b8436af91240ee98cf828a0a",
+      "sha256": "c872e8d883619362572ff052066c082baf8c928a9022ba83404be4400aee3509"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "previous_sha256": "f254bd3971f0affae67ff2713057408fefecbc98e3d30ef9b5867cf80628a24b",
+      "sha256": "96692ce89a9e8866de5d26a114a1478038839a48912d941e2fdbb9ca35e72df5"
+    },
+    {
+      "path": "docs/live_network.md",
+      "previous_sha256": null,
+      "sha256": "c8b386290734eb954d64338aa9bd0fc07cbb48d825a4bff04b2cb9c7f10e9fcc"
+    },
+    {
+      "path": "include/rv_perception/network_io.h",
+      "previous_sha256": null,
+      "sha256": "cf43b9684a99eddd12e7935f2df527c9d5e3f06ffb0dd8c515d048943dfce04c"
+    },
+    {
+      "path": "include/rv_perception/network_protocol.h",
+      "previous_sha256": null,
+      "sha256": "f074051ea3b151ea264e2b98735a923c46c03207261b3e4b9800ba0e9e79cb6e"
+    },
+    {
+      "path": "include/rv_perception/network_session.h",
+      "previous_sha256": null,
+      "sha256": "188726748efb47365901a2f3ee2d386c7a9b0251365caa47c4ac03d85319b1b2"
+    },
+    {
+      "path": "include/rv_perception/perception.h",
+      "previous_sha256": "c5653380b7fa47a70a9096ee9b86d1cfa18a460f66e01c1626cc8c2461f2b7c5",
+      "sha256": "0de09957842b7eb84f8b7c1474d071868b56bed2594a6bb8cb96fd4a65317bbf"
+    },
+    {
+      "path": "include/rv_perception/runtime_factory.h",
+      "previous_sha256": null,
+      "sha256": "3d4650f00e6465c03af15029bed921bbbaf05e9981dd2ba1b0e10fb4e50a3dfc"
+    },
+    {
+      "path": "README.md",
+      "previous_sha256": "1edcd11620ea540f85ca1d6a1b867ffa746f7a8668f8d8bff9e166da164f48b6",
+      "sha256": "3a41e82288baf866b3dd741c114391d259c831de96d475352cbe36514c03ab97"
+    },
+    {
+      "path": "scripts/run_host_tests.py",
+      "previous_sha256": "ab44c147f1b0121af25c34930e45d6e3426b32cddd49bdfd38c4d914c116297c",
+      "sha256": "31f3f1e9d6536effd6f142f980db84a97949eb543415e67f530b44893dd557e8"
+    },
+    {
+      "path": "scripts/run_receive.sh",
+      "previous_sha256": null,
+      "sha256": "0ef82b3b06178675d756a3af8c6548f7732c38ccba07f8d83d100d311f2c00af"
+    },
+    {
+      "path": "src/core/perception.cpp",
+      "previous_sha256": "4340047d11fb2e3057729ea482966579388ebf188f155a426ed44bcd7bde8770",
+      "sha256": "7603e60632a361810c72129092050d1af364241b4f6b6db0dcabae0b508404cf"
+    },
+    {
+      "path": "src/core/runtime_factory.cpp",
+      "previous_sha256": null,
+      "sha256": "3e7cbec84506a41f22185853607cc5f7a80db299f8012a4adc51dbf87bc47e9c"
+    },
+    {
+      "path": "src/detector/rknn_detector.cpp",
+      "previous_sha256": "f8b46a64ddbd3b5a53c09ac129bcd274aadcf70cefb1b1a086cada47bf5c537f",
+      "sha256": "4a4f2ce78befdc3b9944bad07f0b493a4e7e09c8a53569aae1a28c44ab5dfb20"
+    },
+    {
+      "path": "src/network/network_io.cpp",
+      "previous_sha256": null,
+      "sha256": "a6a9caa211c25a393f63aa1cba8b950413edd29302e95517dc50a1424a49b87c"
+    },
+    {
+      "path": "src/network/network_protocol.cpp",
+      "previous_sha256": null,
+      "sha256": "bc9271d0e88e43ba3066c37e806a3fcafd66a18882d48db7c9f4a131a4b5af84"
+    },
+    {
+      "path": "src/network/network_session.cpp",
+      "previous_sha256": null,
+      "sha256": "0190b18899ecf32cc1d8b19a3c58fe97eb41d4b450928107395ee32f11ff39eb"
+    },
+    {
+      "path": "tests/python/test_live_client.py",
+      "previous_sha256": null,
+      "sha256": "a0a40905923ee588757b97c5de574275ecfd6a8802dfd2dbbba675bf1bb255bc"
+    },
+    {
+      "path": "tests/python/test_live_pixels.py",
+      "previous_sha256": null,
+      "sha256": "3724631735ea8161bc6366513a0be3d2661a2d6bda21f25090ced9f27ad50f12"
+    },
+    {
+      "path": "tests/python/test_network_protocol.py",
+      "previous_sha256": null,
+      "sha256": "9590ff6be5b9c333d4a03bb42bcce866fa3672c0304cde483937d06448719f03"
+    },
+    {
+      "path": "tests/test_detector_backend.cpp",
+      "previous_sha256": null,
+      "sha256": "7e49b049b5e82ff603f6763e705694599691f35c6bca90c2551146adda31682b"
+    },
+    {
+      "path": "tests/test_geometry.cpp",
+      "previous_sha256": "90575de2d37f60a6b8f6cc547e12528ea548045f9d7829d22623dbe658bd2fb2",
+      "sha256": "b55bd1b18e7b304d05354ba3fa7c70d0db310a8f9caae908dbec58561ef5f593"
+    },
+    {
+      "path": "tests/test_network_io.cpp",
+      "previous_sha256": null,
+      "sha256": "a0602ec0ebb23609fa7411f6aa2d3c379fdd58b5397484ee38a72ac6622bdde8"
+    },
+    {
+      "path": "tests/test_network_protocol.cpp",
+      "previous_sha256": null,
+      "sha256": "0819fada65eba2da2bfb78f00179ca7c8368ab2b4c6283b6ba0d24bef6d84761"
+    },
+    {
+      "path": "tests/test_network_session.cpp",
+      "previous_sha256": null,
+      "sha256": "cabf83bca57db427aa82fc233081818edcd49a3113dfcffac0d566578151da02"
+    },
+    {
+      "path": "tools/camera_sender.py",
+      "previous_sha256": null,
+      "sha256": "729efbc9322847424899e3a4fc410a1af09ed8950394a2242ebcf1264e0bc90b"
+    },
+    {
+      "path": "tools/live_camera.py",
+      "previous_sha256": null,
+      "sha256": "0470b537c4924a3ba6621dcf06e2db4f4be76aa82ae8080bd7ccaf348a68c0c5"
+    },
+    {
+      "path": "tools/live_client.py",
+      "previous_sha256": null,
+      "sha256": "f7020a1a86fbbba3f84a78ad17c57ea0047bf254175171a249ececcafb58cffb"
+    },
+    {
+      "path": "tools/network_protocol.py",
+      "previous_sha256": null,
+      "sha256": "05de15be9bc4f37426f46d925b5588f38ad5f46155833eb1515ded03cd203450"
+    },
+    {
+      "path": "tools/requirements-live.txt",
+      "previous_sha256": null,
+      "sha256": "7f2ff2c05969304506d40893767eb47081283a3373d0d4482b1ea8b2f36823bf"
+    },
+    {
+      "path": "verification/live_network/hardware.json",
+      "previous_sha256": null,
+      "sha256": "dbb6b9f0514a872700a97472b33affabf76884f94ccd927938ee496c24440074"
+    },
+    {
+      "path": "verification/live_network/host_verification.json",
+      "previous_sha256": null,
+      "sha256": "b7efd9d85715a2c3a8e0caaeb9d91b190112eccb2845ba5d37e0d783413ac35b"
+    },
+    {
+      "path": "verification/live_network/live_300s.json",
+      "previous_sha256": null,
+      "sha256": "3236817dd3d24447249b35dfb75efb2d6c3ca305d9a851b1e5548a6d57c6196a"
+    },
+    {
+      "path": "verification/live_network/live_300s.jsonl",
+      "previous_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/live_network/live_300s.log",
+      "previous_sha256": null,
+      "sha256": "59eab149502490ec2bd7b94f443fc6a9f9a12192d5616fdeba401ce8318d0a49"
+    },
+    {
+      "path": "verification/live_network/live_60s.json",
+      "previous_sha256": null,
+      "sha256": "8845205163a27304580fa03633d443fbc8710a3190be0964a1abd799d06c25c1"
+    },
+    {
+      "path": "verification/live_network/live_60s.jsonl",
+      "previous_sha256": null,
+      "sha256": "35f3cb37ad6dc356c77172d1b94e6381b79ffa500c4521f4adc784d693bd955d"
+    },
+    {
+      "path": "verification/live_network/live_60s.log",
+      "previous_sha256": null,
+      "sha256": "94a2986a1bc6948a6218194e6c46d37b7aee176d9ebf2179f762604ca7210cb8"
+    },
+    {
+      "path": "verification/live_network/live_summary.json",
+      "previous_sha256": null,
+      "sha256": "7dd86e1422bf736cf6219256826ad3398737c7bf6cc21151523df77884e65d16"
+    },
+    {
+      "path": "verification/live_network/progress.md",
+      "previous_sha256": null,
+      "sha256": "9c06f2247131a186e621f65b107f147e67b63849e72cb5c2af89dcfee247e621"
+    },
+    {
+      "path": "verification/live_network/python_verification.json",
+      "previous_sha256": null,
+      "sha256": "9b5d7001bb46b662725310a0d52f9a54dc0aed33141e6ef83efae29d5ef0599d"
+    },
+    {
+      "path": "verification/live_network/README.md",
+      "previous_sha256": null,
+      "sha256": "83a0b8f3075112387b417e6ef7b6d77e117b39185ee074721cd714fb5260991b"
+    },
+    {
+      "path": "verification/live_network/reconnect.json",
+      "previous_sha256": null,
+      "sha256": "f700b91837605fc673470b9dc2127bcf743bd507f14e52bfe1b6e860532e71f1"
+    },
+    {
+      "path": "verification/live_network/reconnect.jsonl",
+      "previous_sha256": null,
+      "sha256": "c04d549cb8667eec0031484bdef7e67efc0892215ef6f85e03f03ebd87d3ba38"
+    },
+    {
+      "path": "verification/live_network/reconnect.log",
+      "previous_sha256": null,
+      "sha256": "cc1ae0d073c39698df6368bca24b3e8f792a26e3f5e62f5fd114d3d3aae4b418"
+    },
+    {
+      "path": "verification/live_network/review-complete.md",
+      "previous_sha256": null,
+      "sha256": "b5a74b761f9a3e387d8c7b423dd699bbeb871f9fd0542466147511073d32581e"
+    },
+    {
+      "path": "verification/live_network/review-fixes.md",
+      "previous_sha256": null,
+      "sha256": "190dec254da4d01bfeb1272d4b1e371875ca9536c5f6925d42ccc754369100aa"
+    },
+    {
+      "path": "verification/live_network/review-initial.md",
+      "previous_sha256": null,
+      "sha256": "2f71e287711d7babdcb1b87f422b74872f866330457198aee63b4a41b504617f"
+    },
+    {
+      "path": "verification/live_network/review-scoped.md",
+      "previous_sha256": null,
+      "sha256": "bcd69c703837ce2fe60d5c56fe903a58834bef40d56358d7868506ef2aa82598"
+    },
+    {
+      "path": "MANIFEST.json",
+      "previous_sha256": "2b211df09d71ca63fbac09742331b1b6ee053d0c3a532d9521e34915a0c9f23a",
+      "sha256": "419bf072c686ad3b33880cbfab2688431b4630e265f6407320d59f01113b680a"
+    },
+    {
+      "path": "verification/live_network/publish.json",
+      "previous_sha256": null
+    }
+  ]
+}

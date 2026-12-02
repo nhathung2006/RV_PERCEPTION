@@ -1,0 +1,84 @@
+{
+  "detector": {
+    "file": "detector/yolov8s_lumi_320_rv1106_int8.rknn",
+    "sha256": "f00b44474de07baeb9f6afc1cb1253cec79c3e52f6a691af5e825d234ab1281c",
+    "checkpoint": "legacy_lumi_person_320",
+    "format": "RKNN",
+    "quantization": "INT8",
+    "target": "RV1106",
+    "input_size": [
+      320,
+      320
+    ],
+    "color": "RGB",
+    "resize": "nearest letterbox",
+    "padding": 127,
+    "classes": [
+      "person"
+    ],
+    "outputs": "six INT8/UINT8 raw DFL/class heads; strides 8,16,32",
+    "source": "G:\\LUMI\\RV_VISION\\rv\\models\\yolov8s_lumi_320_rv1106_int8.rknn",
+    "embedded_logical_output_shapes": {
+      "cls_8": [
+        1,
+        1600,
+        1
+      ],
+      "box_8": [
+        1,
+        1600,
+        64
+      ],
+      "cls_16": [
+        1,
+        400,
+        1
+      ],
+      "box_16": [
+        1,
+        400,
+        64
+      ],
+      "cls_32": [
+        1,
+        100,
+        1
+      ],
+      "box_32": [
+        1,
+        100,
+        64
+      ]
+    },
+    "runtime_tensor_metadata_verified_on_board": false
+  },
+  "reid": {
+    "file": "reid/osnet_x025_msmt17_rv1106_int8.rknn",
+    "sha256": "ac226872a5fb161a7beb4dc2d00a21ac52e4b5fb89f6f417d8cd9943b24c5cf1",
+    "source": "G:\\LUMI\\rv1106\\object detection\\luckfox_rv1106_setup\\models\\osnet_x025_msmt17_rv1106_int8.rknn",
+    "checkpoint": "osnet_x0_25_msmt17",
+    "format": "RKNN",
+    "quantization": "INT8",
+    "target": "RV1106",
+    "input_width": 128,
+    "input_height": 256,
+    "input_color": "RGB UINT8",
+    "resize": "bilinear crop on original image",
+    "normalization": "ImageNet mean/std fused in RKNN; do not normalize again",
+    "output_elements": 512,
+    "postprocess": "dequantize with tensor metadata then L2 normalize",
+    "runtime_tensor_metadata_verified_on_board": false
+  },
+  "tracker": {
+    "algorithm": "ByteTrack with optional OSNet association extension",
+    "runtime": "CPU C++17",
+    "quantization": null,
+    "source": "G:\\LUMI\\tracker\\ByteTrack-main\\ByteTrack-main\\deploy\\ncnn\\cpp",
+    "detector": "existing YOLOv8s; no YOLOX checkpoint used"
+  },
+  "lightfc": {
+    "status": "not_implemented",
+    "file": null,
+    "checkpoint": null
+  }
+}

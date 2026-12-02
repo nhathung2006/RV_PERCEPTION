@@ -1,0 +1,3 @@
+{"frame_id":1,"capture_monotonic_ms":1000,"image_width":640,"image_height":480,"detections":[{"bbox_xyxy":[160,120,240,280],"confidence":0.95}]}
+{"frame_id":2,"capture_monotonic_ms":1100,"image_width":640,"image_height":480,"detections":[]}
+{"frame_id":3,"capture_monotonic_ms":1200,"image_width":576,"image_height":324,"detections":[{"bbox_xyxy":[-10,0,586,324],"confidence":0.8},{"bbox_xyxy":[200,100,200,300],"confidence":0.9}]}

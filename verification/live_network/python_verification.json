@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/python",
+    "-v"
+  ],
+  "exit_code": 0,
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "verified_inputs": {
+    "tests/python/test_live_client.py": "a0a40905923ee588757b97c5de574275ecfd6a8802dfd2dbbba675bf1bb255bc",
+    "tests/python/test_live_pixels.py": "3724631735ea8161bc6366513a0be3d2661a2d6bda21f25090ced9f27ad50f12",
+    "tests/python/test_network_protocol.py": "9590ff6be5b9c333d4a03bb42bcce866fa3672c0304cde483937d06448719f03",
+    "tools/camera_sender.py": "729efbc9322847424899e3a4fc410a1af09ed8950394a2242ebcf1264e0bc90b",
+    "tools/live_camera.py": "0470b537c4924a3ba6621dcf06e2db4f4be76aa82ae8080bd7ccaf348a68c0c5",
+    "tools/live_client.py": "f7020a1a86fbbba3f84a78ad17c57ea0047bf254175171a249ececcafb58cffb",
+    "tools/network_protocol.py": "05de15be9bc4f37426f46d925b5588f38ad5f46155833eb1515ded03cd203450",
+    "tools/requirements-live.txt": "7f2ff2c05969304506d40893767eb47081283a3373d0d4482b1ea8b2f36823bf"
+  },
+  "unittest_output": "test_cli_rejects_incompatible_rate_and_dns_name (test_live_client.ClientTests.test_cli_rejects_incompatible_rate_and_dns_name) ... usage: python.exe -m unittest [-h] --host HOST [--port PORT]\n                              (--camera CAMERA | --image IMAGE)\n                              [--backend {dshow,msmf,any}] [--width WIDTH]\n                              [--height HEIGHT] [--fps FPS]\n                              [--seconds SECONDS] [--once] [--headless]\n                              [--json] [--no-reconnect] [--report REPORT]\npython.exe -m unittest: error: fps must be in [1,60] for the receiver idle timeout\nusage: python.exe -m unittest [-h] --host HOST [--port PORT]\n                              (--camera CAMERA | --image IMAGE)\n                              [--backend {dshow,msmf,any}] [--width WIDTH]\n                              [--height HEIGHT] [--fps FPS]\n                              [--seconds SECONDS] [--once] [--headless]\n                              [--json] [--no-reconnect] [--report REPORT]\npython.exe -m unittest: error: host must be a numeric IPv4 address\nok\ntest_exact_rgb_payload_and_result_correspondence (test_live_client.ClientTests.test_exact_rgb_payload_and_result_correspondence) ... ok\ntest_latest_slot_overwrites_instead_of_queueing (test_live_client.ClientTests.test_latest_slot_overwrites_instead_of_queueing) ... ok\ntest_result_for_a_different_frame_must_not_reach_preview (test_live_client.ClientTests.test_result_for_a_different_frame_must_not_reach_preview) ... ok\ntest_stop_interrupts_an_in_progress_numeric_connect (test_live_client.ClientTests.test_stop_interrupts_an_in_progress_numeric_connect) ... ok\ntest_worker_cancels_cleanly_while_waiting_on_capture (test_live_client.ClientTests.test_worker_cancels_cleanly_while_waiting_on_capture) ... ok\ntest_worker_cancels_while_stdout_pipe_is_full (test_live_client.ClientTests.test_worker_cancels_while_stdout_pipe_is_full) ... ok\ntest_worker_completes_one_json_line_on_a_drained_pipe (test_live_client.ClientTests.test_worker_completes_one_json_line_on_a_drained_pipe) ... ok\ntest_worker_fails_without_reconnect_when_stdout_pipe_stays_full (test_live_client.ClientTests.test_worker_fails_without_reconnect_when_stdout_pipe_stays_full) ... Live input: stdout: pipe write deadline expired\nok\ntest_worker_stops_after_model_failure_following_a_good_frame (test_live_client.ClientTests.test_worker_stops_after_model_failure_following_a_good_frame) ... Live input: model_failure: RKNN output sync failed\nok\ntest_actual_640x480_frame_is_not_letterboxed_or_stretched_on_pc (test_live_pixels.PixelTests.test_actual_640x480_frame_is_not_letterboxed_or_stretched_on_pc) ... ok\ntest_bgr_capture_converts_to_rgb_wire_bytes (test_live_pixels.PixelTests.test_bgr_capture_converts_to_rgb_wire_bytes) ... ok\ntest_preview_marker_uses_original_frame_and_lost_has_no_marker (test_live_pixels.PixelTests.test_preview_marker_uses_original_frame_and_lost_has_no_marker) ... ok\ntest_preview_preserves_near_edge_center_and_lists_lost_id_below_image (test_live_pixels.PixelTests.test_preview_preserves_near_edge_center_and_lists_lost_id_below_image) ... ok\ntest_deadline_covers_entire_read_and_blocked_write (test_network_protocol.ProtocolTests.test_deadline_covers_entire_read_and_blocked_write) ... ok\ntest_fragmented_read_and_truncated_body (test_network_protocol.ProtocolTests.test_fragmented_read_and_truncated_body) ... ok\ntest_header_matches_independent_big_endian_fixture (test_network_protocol.ProtocolTests.test_header_matches_independent_big_endian_fixture) ... ok\ntest_json_length_utf8_and_nonfinite_values_are_rejected (test_network_protocol.ProtocolTests.test_json_length_utf8_and_nonfinite_values_are_rejected) ... ok\ntest_malformed_geometry_and_flags_are_rejected (test_network_protocol.ProtocolTests.test_malformed_geometry_and_flags_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 1.406s\n\nOK\n"
+}
