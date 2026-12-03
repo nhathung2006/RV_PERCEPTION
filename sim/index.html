@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Target state simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><span class="eyebrow">PERCEPTION / SIMULATION</span><h1>Target state simulator</h1></div>
+  <div class="header-tools"><span id="connection" class="status">Estimator offline</span><button id="pause">Pause</button><button id="step">Step</button></div>
+</header>
+<main>
+  <aside class="controls">
+    <section>
+      <h2>Scenario</h2>
+      <label>Preset<select id="preset"><option value="random">Random crowd</option><option value="away">Away, then toward</option><option value="crossing">Crossing people</option><option value="still">Stand at a distance</option></select></label>
+      <label>Standing distance <span class="unit">m</span><input id="distance" type="number" min="0.3" max="12" step="0.05" value="1.5"></label>
+      <div class="inline"><label>Seed<input id="seed" type="number" value="42" step="1"></label><button id="reset">Restart</button></div>
+      <p id="clock">0.00 s · fixed 30 Hz</p>
+    </section>
+    <section>
+      <h2>Target</h2>
+      <label>Stable track ID<select id="target"><option value="">No target</option></select></label>
+      <button id="clear" class="wide">Clear target</button>
+      <p>Click a person or the minimap. Keys 1–6 select, 0 clears.</p>
+    </section>
+    <section>
+      <h2>Robot</h2>
+      <p><kbd>W</kbd><kbd>S</kbd> forward / back<br><kbd>A</kbd><kbd>D</kbd> turn · arrows also work</p>
+      <label class="check"><input id="follow" type="checkbox">Follow test stub</label>
+      <p class="warning">Test stub, real controller owner will replace it</p>
+      <output id="drive">v 0.00 m/s · ω 0.00 rad/s</output>
+    </section>
+    <section>
+      <h2>Measurement faults</h2>
+      <label class="check"><input type="checkbox" id="jitter">BBox jitter ±3 px</label>
+      <label class="check"><input type="checkbox" id="dropout">Dropout 15%</label>
+      <label class="check"><input type="checkbox" id="switch">Force ID switch / 3 s</label>
+      <label class="check"><input type="checkbox" id="letterbox">320×320 letterbox output</label>
+      <label>Latency <output id="latencyValue">0 ms</output><input id="latency" type="range" min="0" max="1000" value="0" step="10"></label>
+    </section>
+  </aside>
+  <article>
+    <div class="view-heading"><h2>Robot camera</h2><span id="resolution">640 × 480</span></div>
+    <div id="view"><canvas id="camera" width="640" height="480"></canvas><canvas id="overlay" width="640" height="480" aria-label="Click a bounding box to select a person"></canvas></div>
+    <div class="legend"><span class="gold">Selected target</span><span class="green">Estimator box</span><span class="pink">True 1 m / 2 m</span><span class="cyan">+ EMA foot</span></div>
+    <div class="parameter-grid">
+      <section>
+        <h2>World truth</h2>
+        <label>Pitch <span class="unit">° down</span><input id="worldPitch" type="number" min="-20" max="30" step="0.5"></label>
+        <label>Horizontal FOV <span class="unit">°</span><input id="worldFov" type="number" min="25" max="100" step="0.5"></label>
+        <label>Camera height <span class="unit">m</span><input id="worldHeight" type="number" min="0.1" max="1" step="0.01"></label>
+      </section>
+      <section>
+        <div class="section-heading"><h2>Estimator assumed</h2><button id="sync">Sync to world</button></div>
+        <label>Pitch <span class="unit">° down</span><input id="assumedPitch" type="number" min="-20" max="30" step="0.5"></label>
+        <label>Horizontal FOV <span class="unit">°</span><input id="assumedFov" type="number" min="25" max="100" step="0.5"></label>
+        <label>Camera height <span class="unit">m</span><input id="assumedHeight" type="number" min="0.1" max="1" step="0.01"></label>
+      </section>
+    </div>
+    <section>
+      <h2>Follow-mode time plot · last 10 s</h2>
+      <canvas id="controlPlot" width="600" height="180"></canvas>
+      <div class="legend"><span class="green">v · m/s</span><span class="pink">w · rad/s</span><span class="cyan">Estimated distance</span><span class="gold">True foot distance</span></div>
+    </section>
+    <details id="followConfig">
+      <summary>Follow test stub parameters</summary>
+      <p class="warning">Placeholders for simulation. The real controller owner will replace this test stub.</p>
+      <label>Parameter preset<select id="followProfile"><option value="default">Requested defaults</option><option value="convergence">Convergence experiment · 6 s / 7 px</option><option value="custom">Custom</option></select></label>
+      <div id="followParameters"></div>
+      <button id="resetFollowConfig">Reset placeholders</button>
+      <p id="followConfigError" role="alert"></p>
+    </details>
+    <section class="recording">
+      <div><h2>Session recording</h2><p id="recordInfo">Original-frame JSONL + camera / truth sidecar</p></div>
+      <button id="record">Start recording</button>
+      <a id="download" hidden>Save detections</a><a id="downloadTruth" hidden>Save truth</a>
+    </section>
+    <p id="error" role="alert"></p>
+  </article>
+  <aside class="telemetry">
+    <section>
+      <h2>Follow test stub</h2>
+      <div id="controllerState" class="zone">SAFE_STOP</div>
+      <output id="controllerCommand">v 0 · w 0</output>
+      <p id="controllerApplied">Applied v 0 · w 0</p>
+      <p id="controllerReason">Follow test stub disabled</p>
+      <p id="reverseBudget">Reverse budget unused</p>
+      <p id="collisionRisk">Collision risk — clear</p>
+    </section>
+    <section>
+      <div class="section-heading"><h2>Top-down view</h2><span>20 × 16 m</span></div>
+      <canvas id="minimap" width="280" height="224" aria-label="Click a person to select the target"></canvas>
+      <p><span class="pink">True 1–2 m band</span> · <span class="green">Estimator corridor</span></p>
+    </section>
+    <section>
+      <div class="section-heading"><h2>Target state</h2><span id="sampleAge">—</span></div>
+      <div id="zone" class="zone">OFFLINE</div>
+      <div class="metrics"><div><span>True forward · foot</span><strong id="truthDistance">—</strong></div><div><span>Estimated forward</span><strong id="estimatedDistance">—</strong></div><div><span>Signed error · est − true</span><strong id="distanceError">—</strong></div><div><span>True lateral · root</span><strong id="truthLateral">—</strong></div><div><span>Estimated lateral · foot</span><strong id="estimatedLateral">—</strong></div><div><span>Lateral error · est − root</span><strong id="lateralError">—</strong></div><div><span>Heading · right +</span><strong id="heading">—</strong></div><div><span>Range · near +</span><strong id="range">—</strong></div><div><span>Body height visible</span><strong id="visible">—</strong></div></div>
+      <p id="flags">Flags —</p>
+      <p id="identity">Target 1 · waiting for measurement</p>
+    </section>
+    <section>
+      <div class="section-heading"><h2>Error statistics</h2><button id="clearStats">Reset</button></div>
+      <p id="stats">0 valid samples</p>
+      <p>Matched to capture-time ground truth. Excludes stale, lost and clipped measurements.</p>
+    </section>
+    <details><summary>Bridge response</summary><pre id="rawState">Waiting for Python estimator…</pre></details>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

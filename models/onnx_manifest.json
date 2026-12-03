@@ -1,0 +1,130 @@
+{
+  "source_project_inspected": "G:/LUMI/rv1106/object detection/luckfox_rv1106_setup",
+  "models_found_in": "G:/LUMI/rv1106/RV_VISION/models",
+  "inference_run": false,
+  "pipeline_integration_performed": false,
+  "models": {
+    "detector": {
+      "file": "detector/yolov8s_lumi_320_dfl_opset11.onnx",
+      "source": "G:\\LUMI\\rv1106\\RV_VISION\\models\\legacy_export\\models\\yolov8s_lumi_320_dfl_opset11.onnx",
+      "bytes": 44553995,
+      "sha256": "6d08b1d645c3f61ebf626b044180cf38bfac668519631d00fce1db194007eac7",
+      "ir_version": 6,
+      "opsets": {
+        "ai.onnx": 11
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            3,
+            320,
+            320
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cls_8",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            1600,
+            1
+          ]
+        },
+        {
+          "name": "box_8",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            1600,
+            64
+          ]
+        },
+        {
+          "name": "cls_16",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            400,
+            1
+          ]
+        },
+        {
+          "name": "box_16",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            400,
+            64
+          ]
+        },
+        {
+          "name": "cls_32",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            100,
+            1
+          ]
+        },
+        {
+          "name": "box_32",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            100,
+            64
+          ]
+        }
+      ],
+      "external_data_required": false,
+      "graph_check": "passed",
+      "copy_hash_matches": true,
+      "preprocessing": "RGB float32 / 255, NCHW, 320x320 letterbox with padding 127; follow current project nearest resize for parity.",
+      "postprocessing": "Person class sigmoid, DFL decode at strides 8/16/32, NMS, inverse letterbox.",
+      "provenance_note": "SHA-256 matches ONNX baseline listed in luckfox_rv1106_setup/YOLOV8S_LUMI_RV1106_HANDOFF_VI.md for the currently used Lumi RKNN detector; person_detection_811 is a separate checkpoint and was not copied."
+    },
+    "reid": {
+      "file": "reid/osnet_x0_25_msmt17_static_256x128_ir9_opset11.onnx",
+      "source": "G:\\LUMI\\rv1106\\RV_VISION\\models\\osnet_exports\\osnet_x0_25_msmt17_static_256x128_ir9_opset11.onnx",
+      "bytes": 899813,
+      "sha256": "d15d24b09409ea8271c0fb73b223b0cb1a40c61d23224c64ad8fd1310a492b3c",
+      "ir_version": 9,
+      "opsets": {
+        "ai.onnx": 11
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            3,
+            256,
+            128
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "embeddings",
+          "dtype": "FLOAT",
+          "shape": [
+            1,
+            512
+          ]
+        }
+      ],
+      "external_data_required": false,
+      "graph_check": "passed",
+      "copy_hash_matches": true,
+      "preprocessing": "RGB resized crop 128x256 (width x height); float32 ImageNet normalization: (RGB/255 - [0.485,0.456,0.406]) / [0.229,0.224,0.225], NCHW.",
+      "postprocessing": "L2 normalize the 512-dimensional embedding.",
+      "provenance_note": "Existing OSNet x0.25 MSMT17 static ONNX export found in RV_VISION. Exact ONNX-to-RKNN conversion input checksum was not available in the inspected project."
+    }
+  }
+}

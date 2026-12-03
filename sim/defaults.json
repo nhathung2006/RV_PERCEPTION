@@ -1,0 +1,20 @@
+{
+  "camera": "Logitech C270 HD",
+  "fallback_size": [
+    640,
+    480
+  ],
+  "horizontal_fov_deg": 50.0,
+  "pitch_deg": 0.0,
+  "camera_height_m": 0.25,
+  "d_near": 1.0,
+  "d_far": 2.0,
+  "box_width_fraction": 0.5,
+  "ema_alpha": 0.5,
+  "entry_margin_px": 2.0,
+  "exit_margin_px": 5.0,
+  "border_margin_px": 2.0,
+  "stale_threshold_s": 0.3,
+  "lost_reset_frames": 3,
+  "calibration_file": null
+}
